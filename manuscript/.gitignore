@@ -1,0 +1,10 @@
+build/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.blg
+*.synctex.gz
+__pycache__/
+!main.bbl

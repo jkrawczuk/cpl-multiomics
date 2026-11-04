@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  box/.style={draw=black!45,rounded corners=2pt,fill=blue!4,
+              align=center,font=\small,text width=11.7cm,inner sep=6pt},
+  flowarrow/.style={-{Latex[length=2mm]},thick,draw=black!55},
+  node distance=4.5mm]
+\node[box] (data) {\textbf{Fixed cohort and QC}\\505 patients; five aligned blocks; 408,119 features};
+\node[box,below=of data] (outer) {\textbf{Outer split: five folds, repeated three times}\\404 training patients $\vert$ 101 test patients; identical splits for all variants};
+\node[box,below=of outer,fill=orange!6] (inner) {\textbf{Inner three-fold CV uses outer training patients only}\\No preselection / top-2000 variance / top-2000 ANOVA per block\\Fit ranks and scales on inner training; choose $C\in\{4,8,16,24\}$ by accuracy};
+\node[box,below=of inner] (refit) {\textbf{Refit on 404 outer training patients}\\Refit selection and scaling\\Early: one concatenation CPL; late: five omics-specific CPL models};
+\node[box,below=of refit,fill=green!5] (eval) {\textbf{Evaluate on the 101 held-out patients}\\Concatenation; majority; L1 mean; L2 mean\\Accuracy, F1 (G3), AUROC; vote agreement and class-specific counts};
+\draw[flowarrow] (data)--(outer);
+\draw[flowarrow] (outer)--(inner);
+\draw[flowarrow] (inner)--(refit);
+\draw[flowarrow] (refit)--(eval);
+\end{tikzpicture}

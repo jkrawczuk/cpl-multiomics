@@ -1,0 +1,85 @@
+\section{Technical Methylation QC}\label{app:qc}
+The technical filters removed 22,563 of the 370,376 complete methylation probes. Table~\ref{tab:masks} separates overlapping mask membership from the number newly removed. The annotation was the HM450.hg19 snapshot of 9 September 2018 \cite{Zhou2017}.
+
+\begin{table}[H]
+\caption{Technical exclusions among complete methylation probes. New counts exclude probes removed by earlier rows.}\label{tab:masks}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Rule & Matched & Newly removed & Remaining\\
+\midrule
+SNP tracking markers (rs) & 63 & 63 & 370,313\\
+\texttt{MASK\_mapping} & 21,060 & 21,060 & 349,253\\
+\texttt{MASK\_sub30\_copy} & 7585 & 1113 & 348,140\\
+\texttt{MASK\_extBase} & 44 & 0 & 348,140\\
+\texttt{MASK\_typeINextBaseSwitch} & 169 & 156 & 347,984\\
+\texttt{MASK\_snp5\_GMAF1p} & 370 & 171 & 347,813\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional Performance and Model Size}\label{app:additional}
+Tables~\ref{tab:integration-f1} and~\ref{tab:single-f1-active} report supplementary results using the same outer folds and selected models as the main tables. F1 treats G3 as the positive class.
+
+\begin{table}[H]
+\caption{Integration F1 for G3, mean $\pm$ SD over 15 outer folds.}\label{tab:integration-f1}
+\centering\small
+\input{tables/integration-f1.tex}
+\end{table}
+\begin{table}[H]
+\caption{F1 and selected feature counts for single-omics and concatenation models, mean $\pm$ SD over 15 outer folds. Selected features are those retained by the fitted CPL model ($|w_j|>10^{-8}$). Both preselection methods retain all 853 miRNA features. Results for this unchanged feature pool are shown only once.}\label{tab:single-f1-active}
+\centering\small
+\input{tables/single-f1-active.tex}
+\end{table}
+
+\section{Vote Agreement Counts}\label{app:agreement}
+Table~\ref{tab:agreement-counts} supports Figure~\ref{fig:agreement}. Each cell contains correct predictions divided by the number in that group. The denominators in the 5:0, 4:1, and 3:2 columns sum to 505 in each row. The last two columns split the unanimous group by predicted grade. Repeats use the same patients.
+
+\begin{table}[H]
+\caption{Correct predictions/group size by repeat. The last two columns are subsets of the 5:0 column.}\label{tab:agreement-counts}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/agreement-counts.tex}
+\end{table}
+
+\clearpage
+\section{Computational Cost}\label{app:compute}
+\label{app:compute-start}
+Computations ran on an Apple M2 laptop with 16 GB RAM. A reference fit used all 408,119 standardized features and 505 patients at $C=6$. The median fit time was 1.061 s over three repetitions. This included the full-input optimality check. Loading, shared scaling, warm-up, and independent replay were outside the timer.
+
+The final nested CV completed 3510 fits in 1592.8 s (26 min 33 s). This included all candidate $C$ values and training-only selection and scaling. Source download and data preparation were outside this time. Table~\ref{tab:costs} summarizes the work for each input.
+
+\begin{table}[H]
+\caption{Phase times in seconds, summed across 15 jobs per input. Jobs includes all phases and overhead; it is not the parallel wall time. RSS is the largest single-worker peak in GiB, excluding child processes.}\label{tab:costs}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/costs.tex}
+\end{table}
+\label{app:compute-end}
+
+\section{LP Formulation and Optimization}\label{app:optimization}
+\label{app:optimization-start}
+For the objective in Equation~\eqref{eq:primal}, introduce nonnegative vectors $\boldsymbol{w}^{+}$ and $\boldsymbol{w}^{-}$, with $\boldsymbol{w}=\boldsymbol{w}^{+}-\boldsymbol{w}^{-}$. The primal LP is
+\begin{equation}
+\begin{aligned}
+\min\quad & \sum_j(w_j^{+}+w_j^{-})+C\sum_i a_i\xi_i\\
+\text{subject to}\quad & y_i\bigl(\boldsymbol{x}_i^{\mathsf T}(\boldsymbol{w}^{+}-\boldsymbol{w}^{-})+b\bigr)+\xi_i\geq1,\\
+&\boldsymbol{w}^{+},\boldsymbol{w}^{-},\boldsymbol{\xi}\geq0,\qquad b\in\mathbb{R}.
+\end{aligned}
+\end{equation}
+Its dual is
+\begin{equation}
+\begin{aligned}
+\max_{\boldsymbol{\alpha}}\quad &D=\sum_i\alpha_i\\
+\text{subject to}\quad &0\leq\alpha_i\leq Ca_i,\qquad \sum_i y_i\alpha_i=0,\\
+&\left|\sum_i y_i x_{ij}\alpha_i\right|\leq1,\qquad j=1,\ldots,p.
+\end{aligned}
+\end{equation}
+We solved the LP by column generation with HiGHS dual simplex \cite{Dedieu2022,Huangfu2018}. The initial problem contained the intercept and loss variables, with all patient constraints. Each round solved the current LP and checked every input feature. Up to 32 omitted features with the largest dual constraint violations were then added. The solver reused its previous basis between rounds.
+
+This procedure considers the full feature pool without placing every feature in the LP at once. Features added in earlier rounds remain available, but their coefficients can become zero.
+
+A feasible dual solution provides a lower bound $D$ on the optimal objective. A feasible fitted model provides an upper bound $P$. Their normalized difference, $(P-D)/\max(1,|P|)$, measures the remaining optimization gap. A fit was accepted only after feasibility checks over the full input passed and this gap was at most $10^{-8}$.
+
+All 3510 fits passed these checks. The largest recorded normalized gap was $7.22\times10^{-9}$.
+\label{app:optimization-end}

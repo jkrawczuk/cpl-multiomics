@@ -1,0 +1,57 @@
+# Local environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+
+# Biological data and local experiment artifacts
+/data/
+/results/
+/report/
+
+# Internal history and separate research ideas
+/notes/
+/exploratory/
+/scripts/exploratory/
+/cpl-networks/
+/cpl-llm/
+/references/
+/templates/
+
+# Historical scripts retained locally
+/scripts/data/prepare_firehose_five.py
+/scripts/data/describe_firehose_five.py
+/scripts/paper/run_final.py
+/scripts/paper/execute_final.py
+/scripts/paper/run_firehose.py
+/scripts/paper/analyze_firehose.py
+/scripts/paper/report_firehose.py
+/scripts/paper/analyze_final.py
+
+# Local manuscript history and build output
+/manuscript/versions/
+/manuscript/submission/
+/manuscript/generated/
+/manuscript/scripts/
+/manuscript/v*-*.md
+/manuscript/asset-provenance.json
+/manuscript/build-verification.json
+/manuscript/references-metadata.json
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.blg
+*.synctex.gz
+!/manuscript/main.bbl

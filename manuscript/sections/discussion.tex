@@ -1,0 +1,24 @@
+\section{Discussion}
+\subsection{Predictive value of feature preselection}
+Access to the full feature pool did not require a dense final model. Without preselection, mRNA models had a mean of 33.5 selected features from 20,222 input features. Methylation models had a mean of 62.7 from 347,813 features (Appendix~\ref{app:additional}). CPL retained access to the full pool and selected a small subset during fitting. An external filter changes which features can enter this model.
+
+The two filters use different information. Variance is independent of grade labels, whereas ANOVA ranks features by class separation. In a binary mutation block, variance is $r(1-r)$, where $r$ is the fraction of patients with a record. It favors frequencies closer to one half. This may produce a different ranking from grade association. Both rules assess features individually, so their retained subsets need not preserve all information useful to a joint classifier. The same budget retained about 9.9\% of mRNA features but only 0.6\% of methylation features. The contrasting results for mRNA and methylation show that a common feature budget can have different consequences across blocks.
+
+An earlier multi-omics study omitted methylation because of its computational cost \cite{Lukaszuk2024Stability}. CPL makes it practical to use all 408,119 QC features from 505 patients, so the key question is whether preselection improves prediction.
+
+\subsection{Early and late multi-omics integration}
+Early integration allows one CPL model to select features jointly across all five blocks. In this cohort, that broader input did not improve accuracy over the strongest single-omics configuration. Access to complementary measurements therefore did not automatically translate into better decisions.
+
+Late integration combines five separately fitted CPL models. Majority voting gives each model one vote, although their individual performance differs. A weaker model can therefore influence the final decision as much as a stronger model. Normalized score averaging offers a different combination. The L1 and L2 averages use the same fitted models, so their different results show how score normalization changes the combined predictions.
+
+The evaluation measure also affects the interpretation of integration. The configuration with the highest integration AUROC did not give the highest integration accuracy. Better score ordering can coexist with less accurate decisions at a fixed threshold. Both aspects matter when choosing how to combine the omics models.
+
+\subsection{Vote agreement and prediction reliability}
+The same vote agreement had different predictive value for G2 and G3. Reporting unanimity without the predicted grade would combine a small, highly accurate G3 group with a larger, less accurate G2 group. Group size also shows how many patients contribute to each correct fraction. Together, agreement, predicted grade, and group size give a more informative description than overall majority accuracy alone.
+
+\subsection{Limitations}
+This is a study of one historical TCGA-LGG cohort, one classifier, and one recorded grade outcome. Nested CV kept parameter selection separate from model assessment. All evaluation used the same TCGA-LGG cohort. The common QC pool was also fixed across the complete cohort before splitting. Results are conditional on that QC pool and the fixed feature budget.
+
+The source representations impose further limits. Mutation zeros denote absent records rather than verified wild-type states. CNA is already processed to gene-level values, and miRNA is represented at the gene level. Complete-feature QC excludes any feature with a missing value and may discard useful signals. The study evaluates predictive behavior rather than biological validity of the selected features. Independent cohorts are needed to assess how broadly the observed patterns hold.
+
+Class-specific performance was uneven. For the integration configurations, G3 F1 was below the cohort-level value of 0.685 from a constant G3 prediction. Accuracy and AUROC exceeded the constant rule's values of 0.521 and 0.500. Without preselection, concatenation recall averaged 0.855 for G2 and 0.515 for G3.

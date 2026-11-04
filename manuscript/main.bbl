@@ -1,0 +1,130 @@
+\begin{thebibliography}{999}
+
+\bibitem[Morabito et~al.(2025)Morabito, De~Simone, Pastorelli, Brunelli, and
+  Ferrario]{Morabito2025}
+Morabito, A.; De~Simone, G.; Pastorelli, R.; Brunelli, L.; Ferrario, M.
+\newblock Algorithms and tools for data-driven omics integration to achieve
+  multilayer biological insights: a narrative review.
+\newblock {\em Journal of Translational Medicine} {\bf 2025}, {\em 23},~425.
+\newblock {\url{https://doi.org/10.1186/s12967-025-06446-x}}.
+
+\bibitem[Guyon and Elisseeff(2003)]{Guyon2003}
+Guyon, I.; Elisseeff, A.
+\newblock An Introduction to Variable and Feature Selection.
+\newblock {\em Journal of Machine Learning Research} {\bf 2003}, {\em
+  3},~1157--1182.
+
+\bibitem[{\L}ukaszuk et~al.(2024){\L}ukaszuk, Krawczuk, {\.{Z}}y{\l}a, and
+  K{\k{e}}sik]{Lukaszuk2024Stability}
+{\L}ukaszuk, T.; Krawczuk, J.; {\.{Z}}y{\l}a, K.; K{\k{e}}sik, J.
+\newblock Stability of Feature Selection in Multi-Omics Data Analysis.
+\newblock {\em Applied Sciences} {\bf 2024}, {\em 14},~11103.
+\newblock {\url{https://doi.org/10.3390/app142311103}}.
+
+\bibitem[Bobrowski(2004)]{Bobrowski2004}
+Bobrowski, L.
+\newblock Feature selection based on linear separability and a {CPL} criterion
+  function.
+\newblock {\em TASK Quarterly} {\bf 2004}, {\em 8},~183--192.
+
+\bibitem[Bobrowski and {\L}ukaszuk(2009)]{BobrowskiLukaszuk2009}
+Bobrowski, L.; {\L}ukaszuk, T.
+\newblock Feature Selection Based on Relaxed Linear Separability.
+\newblock {\em Biocybernetics and Biomedical Engineering} {\bf 2009}, {\em
+  29},~43--59.
+
+\bibitem[Zhu et~al.(2003)Zhu, Rosset, Tibshirani, and Hastie]{Zhu2003}
+Zhu, J.; Rosset, S.; Tibshirani, R.; Hastie, T.J.
+\newblock 1-norm Support Vector Machines.
+\newblock In Proceedings of the Advances in Neural Information Processing
+  Systems. MIT Press,  2003, Vol.~16.
+
+\bibitem[Wang et~al.(2021)Wang, Shao, Huang, Tang, Zhang, Ding, and
+  Huang]{Wang2021}
+Wang, T.; Shao, W.; Huang, Z.; Tang, H.; Zhang, J.; Ding, Z.; Huang, K.
+\newblock {MOGONET} integrates multi-omics data using graph convolutional
+  networks allowing patient classification and biomarker identification.
+\newblock {\em Nature Communications} {\bf 2021}, {\em 12},~3445.
+\newblock {\url{https://doi.org/10.1038/s41467-021-23774-w}}.
+
+\bibitem[Singh et~al.(2019)Singh, Shannon, Gautier, Rohart, Vacher, Tebbutt,
+  and L{\^e}~Cao]{Singh2019}
+Singh, A.; Shannon, C.P.; Gautier, B.; Rohart, F.; Vacher, M.; Tebbutt, S.J.;
+  L{\^e}~Cao, K.A.
+\newblock {DIABLO}: an integrative approach for identifying key molecular
+  drivers from multi-omics assays.
+\newblock {\em Bioinformatics} {\bf 2019}, {\em 35},~3055--3062.
+\newblock {\url{https://doi.org/10.1093/bioinformatics/bty1054}}.
+
+\bibitem[Spooner et~al.(2025)Spooner, Moridani, Toplis, Behary, Safarchi,
+  Maher, Vafaee, Zekry, and Sowmya]{Spooner2025}
+Spooner, A.; Moridani, M.K.; Toplis, B.; Behary, J.; Safarchi, A.; Maher, S.;
+  Vafaee, F.; Zekry, A.; Sowmya, A.
+\newblock Benchmarking ensemble machine learning algorithms for multi-class,
+  multi-omics data integration in clinical outcome prediction.
+\newblock {\em Briefings in Bioinformatics} {\bf 2025}, {\em 26},~bbaf116.
+\newblock {\url{https://doi.org/10.1093/bib/bbaf116}}.
+
+\bibitem[{The Cancer Genome Atlas Research Network}(2015)]{TCGA2015}
+{The Cancer Genome Atlas Research Network}.
+\newblock Comprehensive, Integrative Genomic Analysis of Diffuse Lower-Grade
+  Gliomas.
+\newblock {\em New England Journal of Medicine} {\bf 2015}, {\em
+  372},~2481--2498.
+\newblock {\url{https://doi.org/10.1056/NEJMoa1402121}}.
+
+\bibitem[{Broad Institute TCGA Genome Data Analysis
+  Center}(2016)]{Firehose2016}
+{Broad Institute TCGA Genome Data Analysis Center}.
+\newblock {TCGA-LGG} standard data and analyses, release of 28 {January} 2016.
+\newblock Broad GDAC Firehose,  2016.
+\newblock Analysis packages:
+  \url{https://gdac.broadinstitute.org/runs/analyses__2016_01_28/}. Accessed 1
+  November 2026.
+
+\bibitem[Mermel et~al.(2011)Mermel, Schumacher, Hill, Meyerson, Beroukhim, and
+  Getz]{Mermel2011}
+Mermel, C.H.; Schumacher, S.E.; Hill, B.; Meyerson, M.L.; Beroukhim, R.; Getz,
+  G.
+\newblock {GISTIC2.0} facilitates sensitive and confident localization of the
+  targets of focal somatic copy-number alteration in human cancers.
+\newblock {\em Genome Biology} {\bf 2011}, {\em 12},~R41.
+\newblock {\url{https://doi.org/10.1186/gb-2011-12-4-r41}}.
+
+\bibitem[Zhou et~al.(2017)Zhou, Laird, and Shen]{Zhou2017}
+Zhou, W.; Laird, P.W.; Shen, H.
+\newblock Comprehensive characterization, annotation and innovative use of
+  {Infinium DNA} methylation {BeadChip} probes.
+\newblock {\em Nucleic Acids Research} {\bf 2017}, {\em 45},~e22.
+\newblock {\url{https://doi.org/10.1093/nar/gkw967}}.
+
+\bibitem[Varma and Simon(2006)]{Varma2006}
+Varma, S.; Simon, R.
+\newblock Bias in error estimation when using cross-validation for model
+  selection.
+\newblock {\em BMC Bioinformatics} {\bf 2006}, {\em 7},~91.
+\newblock {\url{https://doi.org/10.1186/1471-2105-7-91}}.
+
+\bibitem[Krawczuk and {\L}ukaszuk(2016)]{KrawczukLukaszuk2016}
+Krawczuk, J.; {\L}ukaszuk, T.
+\newblock The feature selection bias problem in relation to high-dimensional
+  gene data.
+\newblock {\em Artificial Intelligence in Medicine} {\bf 2016}, {\em
+  66},~63--71.
+\newblock {\url{https://doi.org/10.1016/j.artmed.2015.11.001}}.
+
+\bibitem[Dedieu et~al.(2022)Dedieu, Mazumder, and Wang]{Dedieu2022}
+Dedieu, A.; Mazumder, R.; Wang, H.
+\newblock Solving {L1}-regularized {SVMs} and Related Linear Programs:
+  Revisiting the Effectiveness of Column and Constraint Generation.
+\newblock {\em Journal of Machine Learning Research} {\bf 2022}, {\em
+  23},~1--41.
+
+\bibitem[Huangfu and Hall(2018)]{Huangfu2018}
+Huangfu, Q.; Hall, J.A.J.
+\newblock Parallelizing the dual revised simplex method.
+\newblock {\em Mathematical Programming Computation} {\bf 2018}, {\em
+  10},~119--142.
+\newblock {\url{https://doi.org/10.1007/s12532-017-0130-5}}.
+
+\end{thebibliography}

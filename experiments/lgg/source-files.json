@@ -1,0 +1,102 @@
+{
+  "release": "2016-01-28",
+  "archives": {
+    "mrna": {
+      "filename": "gdac.broadinstitute.org_LGG.Merge_rnaseqv2__illuminahiseq_rnaseqv2__unc_edu__Level_3__RSEM_genes_normalized__data.Level_3.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-full-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/LGG/20160128/gdac.broadinstitute.org_LGG.Merge_rnaseqv2__illuminahiseq_rnaseqv2__unc_edu__Level_3__RSEM_genes_normalized__data.Level_3.2016012800.0.0.tar.gz",
+      "sha256": "66783fcfee82c9ca4182c2a6dbb8123269aa10f7f20b275d5849aa9ac59e40c5",
+      "bytes": 43233396
+    },
+    "methylation": {
+      "filename": "gdac.broadinstitute.org_LGG.Merge_methylation__humanmethylation450__jhu_usc_edu__Level_3__within_bioassay_data_set_function__data.Level_3.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-full-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/LGG/20160128/gdac.broadinstitute.org_LGG.Merge_methylation__humanmethylation450__jhu_usc_edu__Level_3__within_bioassay_data_set_function__data.Level_3.2016012800.0.0.tar.gz",
+      "sha256": "36ad4dbb1e16a9f81e01831eff77723011d09e133a2a789acd22d6c74701dca9",
+      "bytes": 2090737152
+    },
+    "cnv_snp6": {
+      "filename": "gdac.broadinstitute.org_LGG.Merge_snp__genome_wide_snp_6__broad_mit_edu__Level_3__segmented_scna_minus_germline_cnv_hg19__seg.Level_3.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-extra-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/LGG/20160128/gdac.broadinstitute.org_LGG.Merge_snp__genome_wide_snp_6__broad_mit_edu__Level_3__segmented_scna_minus_germline_cnv_hg19__seg.Level_3.2016012800.0.0.tar.gz",
+      "sha256": "21d0c2c9c4a663fca10f57e6576e8a79d38216d05186e1a9be22301474c7a0e3",
+      "bytes": 1312058
+    },
+    "mutations_raw": {
+      "filename": "gdac.broadinstitute.org_LGG.Mutation_Packager_Raw_Calls.Level_3.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-extra-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/LGG/20160128/gdac.broadinstitute.org_LGG.Mutation_Packager_Raw_Calls.Level_3.2016012800.0.0.tar.gz",
+      "sha256": "7da1eec71d7c26b6e8ec5622d617492e8dc3addf45344a8d40e424320151ae1d",
+      "bytes": 15719084
+    },
+    "mirna": {
+      "filename": "gdac.broadinstitute.org_LGG.Merge_mirnaseq__illuminahiseq_mirnaseq__bcgsc_ca__Level_3__miR_gene_expression__data.Level_3.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-mirna-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/LGG/20160128/gdac.broadinstitute.org_LGG.Merge_mirnaseq__illuminahiseq_mirnaseq__bcgsc_ca__Level_3__miR_gene_expression__data.Level_3.2016012800.0.0.tar.gz",
+      "sha256": "5c076094c0c706faa9cd8ceee2b4f4f4c95de9ea96d9a28eddf1cb4bb8cc15c8",
+      "bytes": 2007527
+    },
+    "cna": {
+      "filename": "gdac.broadinstitute.org_LGG-TP.CopyNumber_Gistic2.Level_4.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-gistic-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/analyses__2016_01_28/data/LGG-TP/20160128/gdac.broadinstitute.org_LGG-TP.CopyNumber_Gistic2.Level_4.2016012800.0.0.tar.gz",
+      "sha256": "4150c32c0dcff6d2758824ac65295844ab1a46f69731c1f32a278261a3161d3f",
+      "bytes": 31137531
+    },
+    "clinical": {
+      "filename": "gdac.broadinstitute.org_LGG.Clinical_Pick_Tier1.Level_4.2016012800.0.0.tar.gz",
+      "raw_directory": "data/raw/firehose-lgg-clinical-20160128",
+      "url": "https://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/LGG/20160128/gdac.broadinstitute.org_LGG.Clinical_Pick_Tier1.Level_4.2016012800.0.0.tar.gz",
+      "sha256": "8797fc9fd04c7d916fddfb6652726ad54391fca78e1fea982e7032315c4ea18e"
+    },
+    "annotation": {
+      "filename": "HM450.hg19.manifest.tsv.gz",
+      "raw_directory": "data/raw/annotations/zhou-20180909",
+      "url": "https://zhouserver.research.chop.edu/InfiniumAnnotation/20180909/HM450/HM450.hg19.manifest.tsv.gz",
+      "sha256": "88e995655e68b2867105e02924ad9f3ca6d51357e187676053bba935bf1fbc65",
+      "bytes": 28670538
+    }
+  },
+  "reference_cohort_sources": {
+    "mrna.metadata.json": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/HiSeqV2.json",
+      "sha256": "dec05a4518b6c360997e089542c4322c0d784fb895df204d6bf2f3bad685c2aa",
+      "scope": "complete"
+    },
+    "mrna.tsv.gz.prefix": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/HiSeqV2.gz",
+      "sha256": "af38b66528231d50249c307584536817da95e808405b82c045e56e2bb4ffce72",
+      "scope": "compressed_prefix_only"
+    },
+    "methylation.metadata.json": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/HumanMethylation450.json",
+      "sha256": "c1cfe343312ceb83d970b12d45eb00af477004cc1de976be01e4f8b93dba7c3d",
+      "scope": "complete"
+    },
+    "methylation.tsv.gz.prefix": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/HumanMethylation450.gz",
+      "sha256": "a01abd3bf0dd9dd03758f001fb5a488b55f15600b81437dc284cf09f86721a2f",
+      "scope": "compressed_prefix_only"
+    },
+    "mirna.metadata.json": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/miRNA_HiSeq_gene.json",
+      "sha256": "8a1d67a6068011c120f10727e7d639d6582f858f6870c8fbc3a398346eabaced",
+      "scope": "complete"
+    },
+    "mirna.tsv.gz.prefix": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/miRNA_HiSeq_gene.gz",
+      "sha256": "0f6960df712b84d3e8f8600c77ef0baa9382693000467dbd198e18d9c60ab9ef",
+      "scope": "compressed_prefix_only"
+    },
+    "clinical.metadata.json": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/LGG_clinicalMatrix.json",
+      "sha256": "6991abad6d9fe00585494ec688275fc2b1231056480a13561f0f936d3e92b868",
+      "scope": "complete"
+    },
+    "clinical.tsv": {
+      "url": "https://tcga.xenahubs.net/download/TCGA.LGG.sampleMap/LGG_clinicalMatrix",
+      "sha256": "c0d57e4a62f8b92466b6937ec09d781be1107d98a8d81ca256bda5da295c1b36",
+      "scope": "complete"
+    }
+  }
+}
