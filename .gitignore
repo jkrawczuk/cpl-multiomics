@@ -54,4 +54,4 @@ build/
 *.out
 *.blg
 *.synctex.gz
-!/manuscript/main.bbl
+!/manuscript/mdpi/main.bbl

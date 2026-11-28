@@ -21,12 +21,13 @@ def require(condition, message):
 
 def check():
     metadata = json.loads((ROOT / 'submission.json').read_text())
+    manuscript = ROOT / 'manuscript/mdpi'
     digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     for name, expected in metadata['aggregate_results_sha256'].items():
         require(digest(ROOT / 'published-results' / name) == expected, f'Changed aggregate: {name}')
     for name, expected in metadata['manuscript_sources_sha256'].items():
-        require(digest(ROOT / 'manuscript' / name) == expected, f'Changed submitted source: {name}')
-    require(digest(ROOT / 'manuscript/main.pdf') == metadata['manuscript_pdf_sha256'], 'Changed submitted PDF')
+        require(digest(manuscript / name) == expected, f'Changed submitted source: {name}')
+    require(digest(manuscript / 'main.pdf') == metadata['manuscript_pdf_sha256'], 'Changed submitted PDF')
     fold_rows = rows('outer-fold-metrics.csv')
     require(len(fold_rows) == 405, 'Expected 405 outer-fold rows')
     summary = json.loads((ROOT / 'published-results/summary.json').read_text())

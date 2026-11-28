@@ -2,7 +2,7 @@
 
 `main.pdf` is the exact PDF submitted to Applied Sciences on 4 November 2026.
 The LaTeX sources are extracted unchanged from the corresponding uploaded ZIP.
-Checksums and the source-ZIP checksum are recorded in `../submission.json`.
+Checksums and the source-ZIP checksum are recorded in `../../submission.json`.
 Publisher class/template files retain their original terms.
 
 ```sh

@@ -1,7 +1,7 @@
 # Interdisciplinary Sciences: Computational Life Sciences submission
 
 This version starts from `v1.0.0-mdpi-submission`. The submitted MDPI files
-remain in the parent directory. The Springer version retains the same results,
+are in [../mdpi/](../mdpi/README.md). The Springer version retains the same results,
 figures, and bibliography. The abstract has been revised for this submission.
 
 - `submission.tex` is the double-anonymous manuscript. The bibliography retains

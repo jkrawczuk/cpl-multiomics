@@ -21,4 +21,4 @@ check-results:
 	$(POETRY) run python scripts/paper/check_published_results.py
 
 manuscript:
-	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscript/main.tex
+	latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=build manuscript/mdpi/main.tex

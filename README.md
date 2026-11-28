@@ -6,7 +6,7 @@ Author: Jerzy Krawczuk, Bialystok University of Technology.
 
 The manuscript was submitted to *Applied Sciences* (MDPI) on 4 November 2026.
 Tag: `v1.0.0-mdpi-submission`. Submission does not imply acceptance.
-The submitted manuscript is preserved in [manuscript/](manuscript/README.md).
+The submitted MDPI manuscript is preserved in [manuscript/mdpi/](manuscript/mdpi/README.md).
 
 The study compares full QC inputs with top-2000 variance and ANOVA selection.
 It uses 505 patients, five matched omics blocks, and 408,119 QC features.
@@ -45,7 +45,8 @@ predictions = model.predict(X_test)
 - [PROTOCOL.md](PROTOCOL.md): the final numerical protocol and reproduction commands.
 - [experiments/lgg/](experiments/lgg/README.md): cohort/QC details and source checksums.
 - [published-results/](published-results/README.md): frozen aggregate results from the submission.
-- [manuscript/](manuscript/README.md): exact submitted PDF and LaTeX sources.
+- [manuscript/mdpi/](manuscript/mdpi/README.md) contains the submitted MDPI PDF and LaTeX sources.
+- [manuscript/springer/](manuscript/springer/README.md) contains the Springer submission sources.
 - [submission.json](submission.json): submission metadata and artifact checksums.
 
 ## Reproduce the study
@@ -83,7 +84,7 @@ the published tables use the saved original scores and metrics.
 make manuscript
 ```
 
-This requires TeX Live with `latexmk`. It builds into `manuscript/build/` and
+This requires TeX Live with `latexmk`. It builds into `manuscript/mdpi/build/` and
 preserves the submitted PDF. No new model fits are needed to compile the paper.
 
 ## Licenses and data

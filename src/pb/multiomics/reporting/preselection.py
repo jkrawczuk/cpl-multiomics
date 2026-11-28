@@ -214,7 +214,9 @@ def main():
             if v:verifications.append(c['protocol']+' / '+c['selector']+f" / k={c['k']}: {v['folds']} folds, {v['models_replayed']} models; max score error {v['max_score_error']:.2e}, max relative gap {v['max_relative_gap']:.2e}.")
         (folder/'verification.tex').write_text('\n\n'.join(verifications)+'\n')
     if primary:
-        target=Path('manuscript/figures');target.mkdir(parents=True,exist_ok=True);figures(cases,target)
+        target = Path('manuscript/generated/figures')
+        target.mkdir(parents=True, exist_ok=True)
+        figures(cases, target)
     print(json.dumps({'status':summary['status'],'new_fits':summary['new_CPL_fits'],'cases':len(cases)},indent=2))
 
 if __name__=='__main__':main()
