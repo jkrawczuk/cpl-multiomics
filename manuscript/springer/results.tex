@@ -1,0 +1,47 @@
+\subsection{Results}
+\subsubsection{Single-omics classification}
+Tables~\ref{tab:single-accuracy} and~\ref{tab:single-auroc} show the results for each omics block. mRNA gave the highest mean accuracy: 0.699 with variance filtering and 0.693 with either no preselection or ANOVA. Its AUROC values ranged from 0.760 to 0.772.
+
+\begin{table}[htbp]
+\caption{Single-omics accuracy, mean $\pm$ SD across 15 outer folds. Bold denotes the highest mean in each compared row at the displayed precision, including ties. Both preselection methods retain all 853 miRNA features. Results for this unchanged feature pool are shown only once.}\label{tab:single-accuracy}
+\centering\small
+\input{single-accuracy.tex}
+\end{table}
+\begin{table}[htbp]
+\caption{Single-omics AUROC, mean $\pm$ SD across 15 outer folds. Bold follows the same row-wise convention as Table~\ref{tab:single-accuracy}. Both preselection methods retain all 853 miRNA features. Results for this unchanged feature pool are shown only once.}\label{tab:single-auroc}
+\centering\small
+\input{single-auroc.tex}
+\end{table}
+
+The effect of preselection differed between blocks. Compared with no preselection, variance filtering increased mRNA accuracy by 0.6 percentage points but reduced methylation accuracy by 3.3 points. ANOVA changed methylation accuracy by only 0.3 points, from 0.673 to 0.670. The methylation AUROC pattern was similar. CNA accuracy ranged from 0.614 to 0.626, while mutation-record accuracy remained near 0.56. Supplementary F1 and model-size results are provided in Appendix~\ref{app:additional}.
+
+\subsubsection{Multi-omics integration}
+Tables~\ref{tab:integration-accuracy} and~\ref{tab:integration-auroc} compare early integration by concatenation with three late integration rules. Concatenation accuracy was $0.678\pm0.043$ without preselection, $0.685\pm0.037$ with variance filtering, and $0.681\pm0.036$ with ANOVA. The highest observed mean accuracy among the integration configurations was therefore obtained with variance-filtered concatenation. It remained below the best single mRNA result of 0.699.
+
+\begin{table}[htbp]
+\caption{Integration accuracy, mean $\pm$ SD across 15 outer folds. Bold denotes the highest mean in each row at the displayed precision. Concatenation is early integration. The three late rules reuse the same five component models within each input variant.}\label{tab:integration-accuracy}
+\centering\small
+\input{integration-accuracy.tex}
+\end{table}
+\begin{table}[htbp]
+\caption{Integration AUROC, mean $\pm$ SD across 15 outer folds. Bold follows the same row-wise convention as Table~\ref{tab:integration-accuracy}.}\label{tab:integration-auroc}
+\centering\small
+\input{integration-auroc.tex}
+\end{table}
+
+The preferred input depended on the integration rule. Variance filtering increased concatenation accuracy by 0.7 percentage points, but reduced majority accuracy by 0.9 points and L2-mean accuracy by 2.8 points. L1 averaging had the lowest accuracy among the integration rules, ranging from 0.617 to 0.629.
+
+AUROC favored a different configuration. ANOVA with L2 averaging reached 0.774, compared with 0.772 for the best single-omics configuration, variance-filtered mRNA. The difference between these highest observed means was 0.002. L2 averaging without preselection reached 0.770. The best integration AUROC and the best integration accuracy came from different configurations.
+
+\subsubsection{Vote agreement}
+Figure~\ref{fig:agreement} shows how majority-vote correctness changed with agreement. Unanimous decisions were more often correct than 3:2 decisions in every input variant and repeat. Without preselection, the unanimous groups contained 236, 253, and 247 patients across the three repeats. Their correct fractions were 0.758, 0.727, and 0.761. The corresponding fractions for 3:2 decisions were 0.607, 0.554, and 0.515.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{vote-agreement.pdf}
+\caption{Correct fraction within each vote-agreement group. Points represent repeats; lines connect the means of the three repeat-specific fractions. The class-specific panels distinguish the reliability of G2 and G3 predictions. Exact group counts are given in Appendix~\ref{app:agreement}.}\label{fig:agreement}
+\end{figure}
+
+The predicted grade strongly affected the reliability of a unanimous decision. Without preselection, unanimous G3 predictions had PPV between 0.939 and 0.981, but covered only 45--53 patients per repeat. Unanimous G2 predictions covered 187--208 patients and had NPV between 0.678 and 0.711. A high correct fraction for G3 therefore described a much smaller group than the unanimous G2 group.
+
+The filtered inputs showed the same broad pattern. Unanimous G3 predictions were more often correct than unanimous G2 predictions. The distinction between 4:1 and 3:2 was less consistent across repeats.

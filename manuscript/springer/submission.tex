@@ -1,0 +1,35 @@
+\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\hypersetup{pdfauthor={},bookmarksdepth=2}
+
+\begin{document}
+\raggedbottom
+\title[Feature Preselection and Multi-Omics Integration]{Feature Preselection and Sparse Linear Classification for Multi-Omics Integration: A TCGA-LGG Case Study}
+
+\abstract{Feature preselection can reduce the cost of multi-omics classification, but it can also exclude variables that a sparse classifier would select during fitting. We tested this trade-off when distinguishing histological grade 2 from grade 3 tumors in 505 patients from The Cancer Genome Atlas lower-grade glioma cohort. Five matched omics blocks provided 408,119 features after quality control. We compared the full feature pool with variance and analysis-of-variance filters retaining up to 2,000 features per block. Repeated nested cross-validation compared individual blocks, feature concatenation, majority voting, and normalized score averaging on identical patient splits. The convex and piecewise-linear classifier fitted the full concatenated input and retained a mean of 65.4 active coefficients (absolute weight above $10^{-8}$). Mean concatenation accuracy was 0.678 with the full feature pool, 0.685 after variance filtering, and 0.681 after analysis-of-variance filtering. The best single-block result was 0.699 for variance-filtered messenger RNA, above the highest mean accuracy of any integration configuration. Filtering substantially reduced the observed computational cost, while its effect on prediction varied across blocks. In this cohort, external preselection was unnecessary for fitting a sparse model, and its clearest benefit was computational rather than a consistent gain in accuracy.}
+
+\keywords{multi-omics integration, feature preselection, sparse linear classification, ensemble voting, glioma grading}
+\maketitle
+
+\input{introduction.tex}
+\input{methods.tex}
+\FloatBarrier
+\section{Results and Discussion}
+\input{results.tex}
+\FloatBarrier
+\input{discussion.tex}
+\input{conclusions.tex}
+
+\FloatBarrier
+\appendix
+\section{Supplementary analyses and methods}
+\input{appendix.tex}
+\FloatBarrier
+
+\bibliography{references}
+\end{document}

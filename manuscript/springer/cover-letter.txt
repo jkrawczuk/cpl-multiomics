@@ -1,0 +1,12 @@
+Dear Editors,
+
+I am submitting “Feature Preselection and Sparse Linear Classification for Multi-Omics Integration: A TCGA-LGG Case Study” for consideration as an Original Research Article in Interdisciplinary Sciences: Computational Life Sciences. The study asks whether external feature preselection improves the classification of glioma grade when the classifier can already fit a sparse model using the full multi-omics input.
+
+Using five matched omics blocks from 505 patients and repeated nested cross-validation, I compared the full pool of 408,119 quality-controlled features with variance and analysis-of-variance filters. The sparse classifier fitted the full concatenated input, retaining about 65 active coefficients on average. Filtering substantially reduced fitting cost, but its effect on prediction varied by block. The best integrated configuration was less accurate on average than the best messenger RNA configuration alone. The study provides a reproducible comparison of preselection and integration strategies on matched patient splits that should interest readers building classifiers for high-dimensional omics data.
+
+The manuscript has not been published elsewhere and is not under consideration by another journal. As sole author, I approve the manuscript and its submission to Interdisciplinary Sciences: Computational Life Sciences.
+
+Sincerely,
+Jerzy Krawczuk
+Bialystok University of Technology
+j.krawczuk@pb.edu.pl

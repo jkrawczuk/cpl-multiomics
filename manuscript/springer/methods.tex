@@ -1,0 +1,85 @@
+\section{Materials and Methods}
+\subsection{Dataset and preprocessing}
+We analyzed data from The Cancer Genome Atlas lower-grade glioma cohort (TCGA-LGG). The data came from the Broad GDAC Firehose release of 28 January 2016 \cite{Firehose2016}. We used five omics blocks: mRNA expression, DNA methylation, gene-level miRNA expression, copy-number alterations (CNA), and somatic mutation records.
+
+The study included 505 patients with matched data across all five blocks. Each patient contributed one primary tumor sample. The cohort contained 242 patients with histological grade 2 tumors (G2) and 263 with grade 3 tumors (G3). The classification task was to distinguish G2 from G3 using the recorded clinical grades. G3 was the positive class.
+
+We used RSEM-normalized mRNA counts and miRNA reads per million (RPM). We applied $\log_2(x+1)$ to both expression blocks. Methylation beta values and GISTIC2 gene-level CNA values were kept on their source scales \cite{Mermel2011}. Mutations were coded as 1 when at least one somatic variant was recorded for a gene and patient, and 0 otherwise. A zero therefore means no recorded variant; gene-level callability was not established.
+
+Quality control (QC) removed features with any non-finite value, exactly constant features, and technically unreliable methylation probes. Probe exclusions used the HM450.hg19 annotation snapshot of 9 September 2018 \cite{Zhou2017}. They are summarized in Appendix~\ref{app:qc}. QC was fixed across the complete cohort before cross-validation and used no grade-based ranking. The resulting pool contained 408,119 features. Table~\ref{tab:data} summarizes the feature counts and the effect of QC.
+
+\begin{table}[htbp]
+\caption{Feature counts for the 505 patients. Missing denotes at least one non-finite value. Constant features are counted among complete features. Technical exclusions follow the preceding removals. Both preselection methods retain up to 2000 features per omics block; all 853 miRNA features are retained.}\label{tab:data}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Block & Source & Missing & Constant & Technical & \shortstack{No\\preselection} & \shortstack{Preselection\\(variance, ANOVA)}\\
+\midrule
+mRNA & 20,531 & 0 & 309 & 0 & 20,222 & 2000\\
+Methylation & 485,577 & 115,201 & 0 & 22,563 & 347,813 & 2000\\
+miRNA & 1046 & 0 & 193 & 0 & 853 & 853\\
+CNA & 24,776 & 0 & 0 & 0 & 24,776 & 2000\\
+Mutations & 14,490 & 0 & 35 & 0 & 14,455 & 2000\\
+\midrule
+Total & 546,420 & 115,201 & 537 & 22,563 & 408,119 & 8853\\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature preselection and scaling}
+We compared three inputs. \emph{No preselection} retained all features in the common QC pool. \emph{Variance} ranked features by their population variance. \emph{ANOVA} ranked them by the one-way ANOVA F statistic for G2 and G3. Each filter retained $\min(2000,p_j)$ features separately in block $j$, where $p_j$ is its QC feature count. Both filtered inputs therefore contained 8853 features. The miRNA block remained unchanged.
+
+Rankings were fitted on the current training partition before scaling. Ties were resolved by source feature index. A constant training feature received score zero. A feature with different class means and zero within-class variance received an infinite ANOVA score. ANOVA served as a ranking criterion with a fixed feature budget.
+
+After selection, each feature was centered and divided by its training standard deviation, using population variance. A constant training feature had scale 1. The fitted means and scales were applied to the validation or test data. These transformations were fitted separately for every training partition.
+
+\subsection{CPL classifier}\label{sec:cpl}
+We use a sparse CPL criterion from the line of work on convex and piecewise-linear classification \cite{Bobrowski2004,BobrowskiLukaszuk2009}. For standardized features $\boldsymbol{x}\in\mathbb{R}^p$, the decision score is
+\begin{equation}
+f(\boldsymbol{x})=\boldsymbol{w}^{\mathsf T}\boldsymbol{x}+b.
+\end{equation}
+With labels $y_i\in\{-1,+1\}$ for G2 and G3, respectively, the training objective is
+\begin{equation}\label{eq:primal}
+\min_{\boldsymbol{w},b}\;\|\boldsymbol{w}\|_1+
+C\sum_{i=1}^{n} a_i\max\{0,1-y_i f(\boldsymbol{x}_i)\},
+\qquad a_i=\frac{1}{2n_{y_i}},
+\end{equation}
+where $n_{y_i}$ is the training count of the corresponding class. Each class has total weight $1/2$. The intercept is unpenalized. Larger $C$ gives more weight to the training loss relative to sparsity.
+
+The objective has a linear programming (LP) formulation. A reference fit on all 408,119 features and 505 patients took about one second at a fixed $C$ on a standard laptop. Preselection was therefore unnecessary for computational feasibility at this scale. The measurement scope and numerical method are given in Appendices~\ref{app:compute} and~\ref{app:optimization}.
+
+\subsection{Integration rules}
+Early integration combines features before fitting one CPL model. Late integration combines predictions from five omics-specific CPL models. For early integration, we concatenated the standardized features from all five blocks. Each late component selected its own $C$. The same five component models were used for all three late integration rules.
+
+Let $f_j(\boldsymbol{x}_j)$ be the score for block $j$. Majority voting used
+\begin{equation}
+s_{\mathrm{maj}}(\boldsymbol{x})=
+\frac{1}{5}\sum_{j=1}^{5}\mathbb{1}\{f_j(\boldsymbol{x}_j)\geq0\}-\frac{1}{2}.
+\end{equation}
+This gives a 3-of-5 decision. The two normalized score averages were
+\begin{equation}\label{eq:normalized}
+s_q(\boldsymbol{x})=\frac{1}{5}\sum_{j=1}^{5}
+\frac{f_j(\boldsymbol{x}_j)}{\|\boldsymbol{w}_j\|_q},
+\qquad q\in\{1,2\}.
+\end{equation}
+We call these rules L1 mean and L2 mean. Norms used coefficients in the standardized training coordinates and excluded the intercept. The intercept remained in each score. A model with a zero coefficient norm contributed zero to a normalized average. It retained its ordinary sign vote in the majority rule.
+
+Every method predicted G3 for a nonnegative score and G2 otherwise. The zero threshold was fixed throughout the study. Scores were uncalibrated decision values. With L2 normalization, a component score is the signed distance to its hyperplane in its own standardized coordinates. L1 normalization scales the score by the sum of absolute coefficient values. These rules can therefore give different relative influence to the component models.
+
+\subsection{Nested cross-validation and measures}\label{sec:cv}
+The outer evaluation used stratified five-fold cross-validation (CV), repeated three times. Each outer training set contained 404 patients, and each test set contained 101. Within the outer training set, stratified three-fold CV selected $C\in\{4,8,16,24\}$. We chose the largest mean validation accuracy, independently for each omics model and for concatenation. If several $C$ values achieved the same mean validation accuracy, we selected the smallest $C$.
+
+Feature ranking and scaling were fitted separately inside every inner training set. After choosing $C$, they were fitted again on the complete outer training set before model refitting. All input variants used identical patient splits (Figure~\ref{fig:workflow}). The outer test patients were held out from these fitting and selection steps \cite{Varma2006,KrawczukLukaszuk2016}.
+
+\begin{figure}[t]
+\centering
+\input{workflow.tex}
+\caption{Study design. A common QC pool precedes nested CV. Feature rankings, scales, and $C$ choices are fitted using training data. The three late integration rules share the selected component models.}\label{fig:workflow}
+\end{figure}
+
+Accuracy was the primary measure and the criterion for choosing $C$. We also evaluated the area under the receiver operating characteristic curve (AUROC) and binary F1 for G3. AUROC used the corresponding decision score; for majority voting, this was the vote fraction. We computed each measure within each outer test fold, then reported the mean and sample standard deviation (SD) across the 15 folds. SD is descriptive, not a confidence interval. Repeated folds share patients and training data, so they are not independent samples. AUROC values were averaged within this scheme rather than calculated from pooled cross-model scores.
+
+For vote agreement, each patient contributed one outer-test prediction per repeat. We grouped majority decisions as 5:0, 4:1, or 3:2 and recorded their size and correct fraction. For predictions of G3, this fraction is positive predictive value (PPV). For predictions of G2, it is negative predictive value (NPV). This analysis describes the relationship between agreement and correctness at the fixed decision rule.
+
+OpenAI Codex was used to assist with implementing and running the computational experiments and analyzing their results. It also assisted with revising the abstract for this submission.
